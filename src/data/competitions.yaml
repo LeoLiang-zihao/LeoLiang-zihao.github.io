@@ -33,7 +33,7 @@
   links:
     - { label: "Base notebook (raddar)", url: "https://www.kaggle.com/code/raddar/vilnius-ncaa" }
     - { label: "Competition", url: "https://www.kaggle.com/competitions/march-machine-learning-mania-2025" }
-    - { label: "Course slides (PDF)", url: "/files/talks/ncaa-bayesian-prediction.pdf" }
+    - { label: "Course talk", url: "/talks/" }
 
 - name: "Enveda CASMI 2026 — Molecule Identification from Mass Spectra"
   year: 2026

@@ -19,5 +19,5 @@
     NCAA tournament prediction with Bayesian logistic and ARD regression, compared with linear, ridge and MLP baselines
     under season-wise time-series cross-validation. I presented the performance analysis. Same problem as my
     March Machine Learning Mania 2025 entry.
-  links:
-    - { label: "Slides (PDF)", url: "/files/talks/ncaa-bayesian-prediction.pdf" }
+  # Slides: add links: [{ label: "Slides (PDF)", url: "/files/talks/ncaa-bayesian-prediction.pdf" }]
+  # once that PDF (student IDs removed) is in public/files/talks/.
