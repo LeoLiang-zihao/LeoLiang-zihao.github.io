@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { topics } from '../../lib/data';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const fmt = (d: Date) => d.toISOString().slice(0, 7);
+---
+<Base title="Notes">
+  <h1>Notes</h1>
+  <p class="muted">Condensed reading and study notes.</p>
+  {Object.entries(topics).map(([key, label]) => {
+    const list = notes.filter((n) => n.data.topic === key);
+    return list.length > 0 && (
+      <>
+        <h2>{label}</h2>
+        <ul class="entries">
+          {list.map((n) => (
+            <li>
+              <div class="head">
+                <a class="title" href={`/notes/${n.id}/`}>{n.data.title}</a>
+                <span class="when">{fmt(n.data.date)}</span>
+              </div>
+              <p>{n.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+  })}
+</Base>

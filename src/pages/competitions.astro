@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Entries from '../components/Entries.astro';
+import { load } from '../lib/data';
+
+const items = load('competitions');
+---
+<Base title="Competitions">
+  <h1>Competitions</h1>
+  <p class="muted">Kaggle profile: <a href="https://www.kaggle.com/kaigaokaigao">kaigaokaigao</a></p>
+  <Entries items={items} />
+</Base>

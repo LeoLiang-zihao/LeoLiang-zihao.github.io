@@ -1,0 +1,46 @@
+# Research and projects, newest first within each section.
+# Fields: title, org, when, section ("Research" or "Projects"), summary, links [{label, url}].
+# InterSpatial stays one line until the paper is public and Prof. Xie agrees (see AGENTS.md).
+
+- title: "InterSpatial: distance-dependent cell–cell communication"
+  org: "Xie Lab, Duke Biostatistics & Bioinformatics (PI: Jichun Xie)"
+  when: "Aug 2025 – present"
+  section: Research
+  summary: >-
+    Leading the revision of InterSpatial, a statistical method for testing distance-dependent cell–cell
+    communication from single-cell and spatial transcriptomics (manuscript in revision).
+
+- title: "Retinal image segmentation with U-Net variants"
+  org: "Computational Ophthalmology Research Group, UIC (Advisor: Ivan Yuhui Deng)"
+  when: "Jun 2023 – Jun 2024"
+  section: Research
+  summary: >-
+    Reproduced and improved U-Net variants for retinal image segmentation across four imaging modalities, and built a
+    shared preprocessing and validation pipeline for 15 annotated medical imaging datasets.
+
+- title: "Multi-agent reinforcement learning for a cooperative cooking game"
+  org: "BIOSTAT 732, Duke"
+  when: "Fall 2025"
+  section: Projects
+  summary: >-
+    Trained two agents to cooperate in Overcooked with multi-agent PPO (MAPPO): a shared policy, a symmetric
+    centralized critic, generalized advantage estimation, and reward shaping for intermediate steps.
+  links:
+    - { label: "Slides (PDF)", url: "/files/talks/biostat732-mappo-overcooked.pdf" }
+
+- title: "Predicting cardiac diagnoses from 12-lead ECGs (MIMIC-IV)"
+  org: "BIOSTAT 707, Duke · team data lead"
+  when: "Fall 2025"
+  section: Projects
+  summary: >-
+    Built the pipeline linking raw ECGs to MIMIC-IV visits, ICD-10 diagnosis codes and demographics; defined the cohort
+    and ran the exploratory analysis, which showed severe label imbalance (rarest diagnoses 0.12–0.51%).
+
+- title: "Clinical Data Science & Statistics Co-op"
+  org: "Boehringer Ingelheim (remote)"
+  when: "Aug 2026 – present"
+  section: Experience
+  summary: >-
+    Technical support and feature work for an internal R Shiny clinical data app: data-quality checks and exploratory
+    plots that flag issues before formal analysis, and features on DaVinci, an open-source R Shiny framework for
+    clinical trial data review.

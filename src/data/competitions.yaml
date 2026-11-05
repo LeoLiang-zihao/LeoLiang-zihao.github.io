@@ -1,0 +1,46 @@
+# Competitions, newest-relevant first. Fields: name, year, result, status (done/ongoing), summary, links.
+# Only claims the Kaggle profile supports. Credit any notebook a submission builds on.
+# CASMI 2026: task + "in progress" only until the competition ends (see AGENTS.md).
+# The March Mania notebook (kaigaokaigao/1-shot) is private; add its link once it is made public.
+
+- name: "CMI — Detect Behavior with Sensor Data"
+  year: 2025
+  result: "Code gold medal · ~180 upvotes"
+  status: done
+  summary: >-
+    Classify gestures recorded by a wrist-worn sensor, separating body-focused repetitive
+    behaviors such as hair pulling from everyday movements. Published an IMU-only PyTorch
+    inference notebook (public LB 0.75, 5-fold CV 0.736) in which each of the seven
+    accelerometer and orientation channels gets its own multi-scale 1D-CNN branch with
+    squeeze-and-excitation blocks; the branches are fused by a bidirectional GRU with attention
+    pooling and combined with per-channel summary statistics. Builds on alejopaullier's WaveNet
+    IMU-only pipeline and kitsuha's multi-scale SE-CNN notebook.
+  links:
+    - { label: "Notebook", url: "https://www.kaggle.com/code/kaigaokaigao/lb-0-75-imu-only-multibranch-inference" }
+    - { label: "Competition", url: "https://www.kaggle.com/competitions/cmi-detect-behavior-with-sensor-data" }
+
+- name: "March Machine Learning Mania 2025"
+  year: 2025
+  result: "Bronze medal · rank 156 of 1,727 (top 10%)"
+  status: done
+  summary: >-
+    Predict win probabilities for every possible men's and women's NCAA tournament matchup,
+    scored by Brier score. Starting from raddar's public "vilnius ncaa" notebook (seed, box-score,
+    Elo and GLM team-quality features; point-margin regression with spline calibration), added a
+    CatBoost model alongside XGBoost, five-seed averaging within each leave-one-season-out fold,
+    and an inverse-MAE weighted blend. The single submission scored a Brier of 0.1117 on the 2025
+    tournament.
+  links:
+    - { label: "Base notebook (raddar)", url: "https://www.kaggle.com/code/raddar/vilnius-ncaa" }
+    - { label: "Competition", url: "https://www.kaggle.com/competitions/march-machine-learning-mania-2025" }
+    - { label: "Course slides (PDF)", url: "/files/talks/ncaa-bayesian-prediction.pdf" }
+
+- name: "Enveda CASMI 2026 — Molecule Identification from Mass Spectra"
+  year: 2026
+  result: "In progress (ends Dec 2026)"
+  status: ongoing
+  summary: >-
+    Rank candidate molecular structures for each MS/MS spectrum, scored by MRR@25. Building a
+    leakage-safe local validation protocol first.
+  links:
+    - { label: "Competition", url: "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra" }

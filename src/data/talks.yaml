@@ -1,0 +1,23 @@
+# Talks and slide decks, newest first.
+# Fields: title, org, when, summary, links [{label, url}].
+# PDFs go in public/files/talks/<kebab-case-name>.pdf and are linked as /files/talks/<name>.pdf.
+# Before adding a deck: strip student IDs, phone numbers and internal-only material; credit co-presenters.
+
+- title: "Multi-agent proximal policy optimization for Overcooked"
+  org: "BIOSTAT 732 course project, Duke"
+  when: "Nov 2025"
+  summary: >-
+    MAPPO from the ground up: value and policy learning, TD and GAE, PPO, then a centralized critic and shared policy
+    for two cooperating agents, and the effect of reward shaping.
+  links:
+    - { label: "Slides (PDF)", url: "/files/talks/biostat732-mappo-overcooked.pdf" }
+
+- title: "Predicting basketball game results with Bayesian regression"
+  org: "Undergraduate Bayesian statistics course, UIC · group presentation"
+  when: "May 2025"
+  summary: >-
+    NCAA tournament prediction with Bayesian logistic and ARD regression, compared with linear, ridge and MLP baselines
+    under season-wise time-series cross-validation. I presented the performance analysis. Same problem as my
+    March Machine Learning Mania 2025 entry.
+  links:
+    - { label: "Slides (PDF)", url: "/files/talks/ncaa-bayesian-prediction.pdf" }

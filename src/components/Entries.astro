@@ -1,0 +1,30 @@
+---
+// Renders a list from one of the src/data/*.yaml files.
+import type { Entry } from '../lib/data';
+
+interface Props {
+  items: Entry[];
+}
+
+const { items } = Astro.props;
+---
+<ul class="entries">
+  {items.map((e) => (
+    <li>
+      <div class="head">
+        <span class="title">
+          {e.title ?? e.name}
+          {e.status === 'ongoing' && <span class="tag">ongoing</span>}
+        </span>
+        {(e.when ?? e.year) && <span class="when">{e.when ?? e.year}</span>}
+      </div>
+      {(e.org || e.result) && <div class="sub">{[e.org, e.result].filter(Boolean).join(' · ')}</div>}
+      {e.summary && <p>{e.summary}</p>}
+      {e.links && e.links.length > 0 && (
+        <div class="links">
+          {e.links.map((l) => <a href={l.url}>{l.label}</a>)}
+        </div>
+      )}
+    </li>
+  ))}
+</ul>

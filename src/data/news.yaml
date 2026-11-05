@@ -1,0 +1,11 @@
+# Short news items for the home page, newest first. Keep 3–6 items.
+# Fields: date ("YYYY-MM"), text (one sentence, plain text).
+
+- date: "2026-08"
+  text: "Started a Clinical Data Science & Statistics co-op at Boehringer Ingelheim."
+- date: "2025-08"
+  text: "Started the Master of Biostatistics at Duke and joined the Xie Lab."
+- date: "2025-06"
+  text: "Kaggle code gold medal for an open-source multi-branch model in CMI – Detect Behavior with Sensor Data."
+- date: "2025-04"
+  text: "Bronze medal in Kaggle March Machine Learning Mania 2025."

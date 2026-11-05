@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { load } from '../lib/data';
+
+const news = load('news');
+---
+<Base>
+  <h1>Zihao (Leo) Liang</h1>
+  <p>
+    I am a Master of Biostatistics student at Duke University and a research assistant in the
+    Xie Lab (PI: Jichun Xie). My work is on statistical methods for
+    single-cell and spatial genomics, mainly how to test cell–cell communication and how to check that such tests are
+    calibrated. I also work on machine learning for biomedical data, from single-cell foundation models to clinical ECGs.
+  </p>
+  <p>
+    Before Duke, I studied statistics (minor in computer science) at BNU–HKBU United International College.
+    I am applying to PhD programs in statistics and biostatistics.
+  </p>
+  <p class="links">
+    <a href="mailto:lzhaz0429@gmail.com">Email</a>
+    <a href="https://github.com/LeoLiang-zihao">GitHub</a>
+    <a href="https://www.kaggle.com/kaigaokaigao">Kaggle</a>
+  </p>
+
+  {news.length > 0 && (
+    <>
+      <h2>News</h2>
+      <ul class="news">
+        {news.map((n) => (
+          <li><span class="date">{n.date}</span><span>{n.text}</span></li>
+        ))}
+      </ul>
+    </>
+  )}
+</Base>

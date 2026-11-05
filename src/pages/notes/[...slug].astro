@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { topics } from '../../lib/data';
+import 'katex/dist/katex.min.css';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const date = note.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+<Base title={note.data.title} description={note.data.summary}>
+  <article class="note">
+    <h1>{note.data.title}</h1>
+    <p class="meta">{date} · <a href="/notes/">{topics[note.data.topic]}</a></p>
+    <Content />
+  </article>
+</Base>

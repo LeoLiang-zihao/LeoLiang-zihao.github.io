@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = 'Zihao (Leo) Liang — biostatistics, single-cell and spatial genomics, machine learning.' } = Astro.props;
+const pageTitle = title ? `${title} · Zihao Liang` : 'Zihao Liang';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const nav = [
+  { href: '/research/', label: 'Research' },
+  { href: '/competitions/', label: 'Competitions' },
+  { href: '/notes/', label: 'Notes' },
+  { href: '/talks/', label: 'Talks' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a class="name" href="/">Zihao Liang</a>
+        <nav>
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path.startsWith(item.href.replace(/\/$/, '')) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="site">
+        © {new Date().getFullYear()} Zihao Liang · <a href="https://github.com/LeoLiang-zihao">GitHub</a> · <a href="https://www.kaggle.com/kaigaokaigao">Kaggle</a>
+      </footer>
+    </div>
+  </body>
+</html>

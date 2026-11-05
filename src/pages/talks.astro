@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Entries from '../components/Entries.astro';
+import { load } from '../lib/data';
+
+const items = load('talks');
+---
+<Base title="Talks">
+  <h1>Talks and slides</h1>
+  <Entries items={items} />
+</Base>

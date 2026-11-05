@@ -1,0 +1,132 @@
+:root {
+  --bg: #fdfdfc;
+  --fg: #1c1c1a;
+  --muted: #6b6b66;
+  --rule: #e4e4df;
+  --link: #1f4e8c;
+  --code-bg: #f3f3ef;
+  --serif: 'Iowan Old Style', 'Charter', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --fg: #e6e6e1;
+    --muted: #9a9a93;
+    --rule: #2e2e2b;
+    --link: #8fb4e8;
+    --code-bg: #222220;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 4rem;
+}
+
+header.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 3rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+
+header.site .name { color: var(--fg); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+header.site nav a { color: var(--muted); text-decoration: none; }
+header.site nav a:hover, header.site nav a[aria-current='page'] { color: var(--fg); }
+
+footer.site {
+  margin-top: 4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+
+h1 { font-size: 1.6rem; font-weight: 600; line-height: 1.25; margin: 0 0 1rem; }
+h2 { font-size: 1.15rem; font-weight: 600; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+
+p, ul, ol, table { margin: 0 0 1rem; }
+
+.muted, .meta { color: var(--muted); }
+.meta { font-family: var(--sans); font-size: 0.78rem; }
+
+/* Lists of entries (research, competitions, talks, notes) */
+.entries { list-style: none; padding: 0; margin: 0; }
+.entries > li { margin: 0 0 1.6rem; }
+.entries .head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.entries .title { font-weight: 600; }
+.entries .when { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.entries .sub { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin: 0.1rem 0 0.35rem; }
+.entries p { margin: 0.25rem 0 0.35rem; }
+.links { font-family: var(--sans); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+.tag {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.05rem 0.35rem;
+  margin-left: 0.4rem;
+  vertical-align: 0.1em;
+}
+
+/* News on the home page */
+.news { list-style: none; padding: 0; }
+.news li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; margin-bottom: 0.4rem; }
+.news .date { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); padding-top: 0.2rem; }
+
+/* Note body */
+article.note { overflow-wrap: break-word; }
+article.note table { border-collapse: collapse; width: 100%; font-size: 0.85rem; display: block; overflow-x: auto; }
+article.note th, article.note td { border-bottom: 1px solid var(--rule); padding: 0.35rem 0.6rem 0.35rem 0; text-align: left; vertical-align: top; }
+article.note th { font-family: var(--sans); font-size: 0.78rem; font-weight: 600; }
+article.note blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--muted); }
+article.note img { max-width: 100%; }
+article.note .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--code-bg); padding: 0.8rem 1rem; overflow-x: auto; border-radius: 4px; font-size: 0.8rem; }
+pre code { background: none; padding: 0; }
+pre.astro-code { background-color: var(--code-bg) !important; }
+@media (prefers-color-scheme: dark) {
+  pre.astro-code, pre.astro-code span { color: var(--shiki-dark) !important; }
+}
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+@media (max-width: 30rem) {
+  html { font-size: 17px; }
+  .wrap { padding-top: 2rem; }
+  .entries .head { flex-direction: column; gap: 0; }
+}
