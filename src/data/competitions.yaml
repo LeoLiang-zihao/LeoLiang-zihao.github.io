@@ -1,6 +1,5 @@
 # Competitions, newest-relevant first. Fields: name, year, result, status (done/ongoing), summary, links.
 # Only claims the Kaggle profile supports. Credit any notebook a submission builds on.
-# CASMI 2026: task + "in progress" only until the competition ends (see AGENTS.md).
 # The March Mania notebook (kaigaokaigao/1-shot) is private; add its link once it is made public.
 
 - name: "CMI — Detect Behavior with Sensor Data"
@@ -34,13 +33,3 @@
     - { label: "Base notebook (raddar)", url: "https://www.kaggle.com/code/raddar/vilnius-ncaa" }
     - { label: "Competition", url: "https://www.kaggle.com/competitions/march-machine-learning-mania-2025" }
     - { label: "Course talk", url: "/talks/" }
-
-- name: "Enveda CASMI 2026 — Molecule Identification from Mass Spectra"
-  year: 2026
-  result: "In progress (ends Dec 2026)"
-  status: ongoing
-  summary: >-
-    Rank candidate molecular structures for each MS/MS spectrum, scored by MRR@25. Building a
-    leakage-safe local validation protocol first.
-  links:
-    - { label: "Competition", url: "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra" }

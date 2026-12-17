@@ -5,21 +5,22 @@ Live at https://leoliang-zihao.github.io. Astro static site; every push to `main
 
 ## Style
 
-- English only. Plain, accurate, no hype, no emojis. Minimal design: one column, no images unless the content needs one.
+- English only. Plain, accurate, no hype, no emojis. Academic-proof minimalism: editorial serif headings (`Newsreader`) + clean sans body (`Inter`) + monospace dates/tags (`JetBrains Mono`), two-column entry rows on desktop (single column on mobile), light/dark toggle (`[dark]` / `[light]`), no decorative images unless content requires one.
 - Don't change the layout or CSS unless asked. Content changes go in the files below.
 
 ## Where content lives
 
 | What | File | How to add |
 |---|---|---|
-| Home page bio and links | `src/pages/index.astro` | Edit the paragraphs |
+| Home page bio and links | `src/pages/index.astro` | Edit the bio paragraphs; Selected Work pulls `featured: true` from `research.yaml`; Research Notes pulls from `src/content/notes/` |
+| Web CV (redacted PDF) | `public/files/Zihao_Liang_CV.pdf` | Export 1-page PDF with phone number removed and InterSpatial kept to one line |
 | News (home page) | `src/data/news.yaml` | Add `{date: "YYYY-MM", text}` at the top; keep 3–6 items |
-| Research, projects, experience | `src/data/research.yaml` | `title, org, when, section, summary, links` |
+| Research, projects, experience | `src/data/research.yaml` | `title, org, when, section, featured (optional), tag (optional), summary, links` |
 | Kaggle and other competitions | `src/data/competitions.yaml` | `name, year, result, status (done/ongoing), summary, links` |
 | Talks and slide decks | `src/data/talks.yaml` + `public/files/talks/<name>.pdf` | Put the PDF in `public/files/talks/`, link it as `/files/talks/<name>.pdf` |
 | Notes | `src/content/notes/<slug>.md` | Frontmatter: `title, date, summary, topic`; body headings start at `##`; KaTeX math with `$…$` |
 
-Note topics are defined in `src/content.config.ts` (enum) and labelled in `src/lib/data.ts` (`topics`). To add a topic, change both.
+Note topics are defined in `src/content.config.ts` (enum: `foundation-models`, `spatial`) and labelled in `src/lib/data.ts` (`topics`). To add a topic, change both.
 All `links` are `{ label, url }`. Internal files start with `/`.
 
 ## Course slides
@@ -32,12 +33,12 @@ Before adding any deck: export to PDF; remove student IDs, phone numbers, and an
 
 ## What must not go on the site
 
-- **InterSpatial**: one line in `research.yaml` only, until the paper is public and Prof. Jichun Xie agrees. No manuscript text, figures, results, reviewer comments, meeting reports, or evaluation designs.
-- **CASMI 2026 (Kaggle)**: until the competition ends (Dec 2026), only the task and that it's in progress. No methods, scores, code or findings. Competition data is CC BY-NC.
-- **Employer material** (Boehringer Ingelheim): nothing beyond the CV description.
+- **InterSpatial**: one line in `research.yaml` (and in `public/files/Zihao_Liang_CV.pdf`) only, until the paper is public and Prof. Jichun Xie agrees. No manuscript text, figures, results, reviewer comments, meeting reports, or evaluation designs.
+- **xVERSE Agent**: state only verified results and honest manuscript/benchmark status; do not expose internal repo paths, private upstream SHAs, or unverified/in-progress multi-LLM runs as final numbers.
+- **Employer material** (Boehringer Ingelheim, co-op Aug–Dec 2026): nothing beyond the CV description.
 - Full translations of other people's papers; raw transcripts; competition data; MIMIC-IV row-level data.
 - Phone number, home address, student IDs.
-- Politics: economics notes only, in a neutral register. No partisan or ideological pieces.
+- Politics and economics commentary: keep the site strictly focused on research, statistics, and machine learning.
 - Kaggle claims: state only what the Kaggle profile shows (medal, upvotes). Credit notebooks a submission was forked from.
 
 ## Commands
