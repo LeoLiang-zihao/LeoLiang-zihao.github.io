@@ -10,24 +10,28 @@ const fmt = (d: Date) => d.toISOString().slice(0, 7);
 ---
 <Base title="Notes">
   <h1>Notes</h1>
-  <p class="muted">Condensed reading and study notes.</p>
+  <p class="page-intro">Condensed reading and study notes.</p>
   {Object.entries(topics).map(([key, label]) => {
     const list = notes.filter((n) => n.data.topic === key);
     return list.length > 0 && (
-      <>
-        <h2>{label}</h2>
+      <section class="section">
+        <div class="section-head">
+          <h2>{label}</h2>
+        </div>
         <ul class="entries">
           {list.map((n) => (
             <li>
-              <div class="head">
-                <a class="title" href={`/notes/${n.id}/`}>{n.data.title}</a>
-                <span class="when">{fmt(n.data.date)}</span>
+              <div class="when">{fmt(n.data.date)}</div>
+              <div>
+                <div class="title">
+                  <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+                </div>
+                <p>{n.data.summary}</p>
               </div>
-              <p>{n.data.summary}</p>
             </li>
           ))}
         </ul>
-      </>
+      </section>
     );
   })}
 </Base>

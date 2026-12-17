@@ -1,46 +1,80 @@
-# Research and projects, newest first within each section.
-# Fields: title, org, when, section ("Research" or "Projects"), summary, links [{label, url}].
+# Research, projects, and experience, newest first within each section.
+# Fields: title, org, when, section ("Research", "Projects", or "Experience"), featured (optional), tag (optional), summary, links [{label, url}].
 # InterSpatial stays one line until the paper is public and Prof. Xie agrees (see AGENTS.md).
+
+- title: "xVERSE Agent: prior-preserving adaptive agent for single-cell foundation models"
+  org: "Xie Lab, Duke Biostatistics & Bioinformatics (PI: Jichun Xie)"
+  when: "Fall 2025 – Present"
+  section: Research
+  tag: "lead · manuscript in preparation"
+  featured: true
+  summary: >-
+    Built a prior-preserving adaptive agent workflow on our lab's pretrained xVERSE foundation model,
+    pairing small-sample empirical-Bayes decoder shrinkage and per-cell OOD-gated encoder residual
+    adaptation with an 11-tool bounded-context MCP harness (passing 10/10 causal and lineage safety
+    checks). Without test-set retuning, the workflow cuts worst-case cross-organ distribution error
+    2.07× vs. 7×-compute internal cross-validation across 14 unseen non-PBMC donors, outperforms
+    inductive scANVI and scVI across 6 unseen scRNA-seq and spatial panels (54 evaluations,
+    p < 1e-12), and improves scarce 50-vs.-50 IFN-β perturbation prediction and ultra-rare cell
+    augmentation (1–10 cells). Core statistical adaptation benchmarks are complete; multi-model,
+    multi-seed agent evaluations are currently re-running prior to manuscript drafting.
 
 - title: "InterSpatial: distance-dependent cell–cell communication"
   org: "Xie Lab, Duke Biostatistics & Bioinformatics (PI: Jichun Xie)"
-  when: "Aug 2025 – present"
+  when: "Fall 2025 – Present"
   section: Research
   summary: >-
-    Leading the revision of InterSpatial, a statistical method for testing distance-dependent cell–cell
-    communication from single-cell and spatial transcriptomics (manuscript in revision).
+    Contributed to the revision of InterSpatial, a statistical method for testing distance-dependent
+    cell–cell communication from single-cell and spatial transcriptomics (manuscript in revision).
 
 - title: "Retinal image segmentation with U-Net variants"
   org: "Computational Ophthalmology Research Group, UIC (Advisor: Ivan Yuhui Deng)"
   when: "Jun 2023 – Jun 2024"
   section: Research
   summary: >-
-    Reproduced and improved U-Net variants for retinal image segmentation across four imaging modalities, and built a
-    shared preprocessing and validation pipeline for 15 annotated medical imaging datasets.
+    Reproduced and improved U-Net variants for retinal image segmentation across four imaging
+    modalities, and built a shared preprocessing and validation pipeline for 15 annotated medical
+    imaging datasets.
+
+- title: "Clinical Evidence & Statistical Validation"
+  org: "Duke Biostatistics Master's Proficiency Exam · Applied Case Studies"
+  when: "2026"
+  section: Projects
+  featured: true
+  summary: >-
+    Critiqued a validation claim for a fingerstick potassium test resting on correlation (r = 0.96)
+    and a nonsignificant paired t-test (p = 0.42) using Bland–Altman limits of agreement (-0.79 to
+    0.85 mmol/L) and clinical action thresholds; derived an exact one-sided pooled-MLE test for an
+    8-subject randomized study by enumerating all 25 outcomes (p = 37/256), verified via 100,000 R
+    simulations.
 
 - title: "Multi-agent reinforcement learning for a cooperative cooking game"
   org: "BIOSTAT 732, Duke"
   when: "Fall 2025"
   section: Projects
+  featured: true
   summary: >-
-    Trained two agents to cooperate in Overcooked with multi-agent PPO (MAPPO): a shared policy, a symmetric
-    centralized critic, generalized advantage estimation, and reward shaping for intermediate steps.
+    Trained two agents to cooperate in Overcooked with multi-agent PPO (MAPPO): a shared policy, a
+    symmetric centralized critic, generalized advantage estimation, and reward shaping for
+    intermediate steps.
   links:
     - { label: "Slides (PDF)", url: "/files/talks/biostat732-mappo-overcooked.pdf" }
 
 - title: "Predicting cardiac diagnoses from 12-lead ECGs (MIMIC-IV)"
-  org: "BIOSTAT 707, Duke · team data lead"
+  org: "BIOSTAT 707, Duke · Team Data Lead"
   when: "Fall 2025"
   section: Projects
   summary: >-
-    Built the pipeline linking raw ECGs to MIMIC-IV visits, ICD-10 diagnosis codes and demographics; defined the cohort
-    and ran the exploratory analysis, which showed severe label imbalance (rarest diagnoses 0.12–0.51%).
+    Built the pipeline linking raw ECGs to MIMIC-IV visits, ICD-10 diagnosis codes, and
+    demographics; defined the cohort and ran the exploratory analysis, which showed severe label
+    imbalance (rarest diagnoses 0.12–0.51%).
 
 - title: "Clinical Data Science & Statistics Co-op"
-  org: "Boehringer Ingelheim (remote)"
-  when: "Aug 2026 – present"
+  org: "Boehringer Ingelheim · Ridgefield, CT (Remote)"
+  when: "Aug 2026 – Dec 2026"
   section: Experience
   summary: >-
-    Technical support and feature work for an internal R Shiny clinical data app: data-quality checks and exploratory
-    plots that flag issues before formal analysis, and features on DaVinci, an open-source R Shiny framework for
+    Provided technical support and feature development for an internal R Shiny clinical data app:
+    built data-quality checks and exploratory plots that flag issues before formal analysis, and
+    designed and debugged features on DaVinci, the company's open-source R Shiny framework for
     clinical trial data review.

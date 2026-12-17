@@ -7,11 +7,16 @@ const items = load('research');
 const sections = [...new Set(items.map((e) => e.section ?? 'Research'))];
 ---
 <Base title="Research">
-  <h1>Research</h1>
+  <h1>Research &amp; Experience</h1>
+  <p class="page-intro">
+    Adaptive agents for single-cell foundation models, statistical evaluation and calibration, and clinical data science.
+  </p>
   {sections.map((s) => (
-    <>
-      <h2>{s}</h2>
+    <section class="section">
+      <div class="section-head">
+        <h2>{s}</h2>
+      </div>
       <Entries items={items.filter((e) => (e.section ?? 'Research') === s)} />
-    </>
+    </section>
   ))}
 </Base>

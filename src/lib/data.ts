@@ -13,6 +13,8 @@ export type Entry = {
   year?: number | string;
   result?: string;
   status?: 'done' | 'ongoing';
+  tag?: string;
+  featured?: boolean;
   summary?: string;
   section?: string;
   date?: string;
@@ -31,5 +33,4 @@ export function load(name: string): Entry[] {
 export const topics: Record<string, string> = {
   'foundation-models': 'Single-cell foundation models',
   spatial: 'Spatial transcriptomics',
-  economics: 'Economics',
 };

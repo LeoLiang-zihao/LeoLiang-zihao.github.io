@@ -1,5 +1,5 @@
 ---
-// Renders a list from one of the src/data/*.yaml files.
+// Renders a two-column academic list from one of the src/data/*.yaml files.
 import type { Entry } from '../lib/data';
 
 interface Props {
@@ -9,22 +9,26 @@ interface Props {
 const { items } = Astro.props;
 ---
 <ul class="entries">
-  {items.map((e) => (
-    <li>
-      <div class="head">
-        <span class="title">
-          {e.title ?? e.name}
-          {e.status === 'ongoing' && <span class="tag">ongoing</span>}
-        </span>
-        {(e.when ?? e.year) && <span class="when">{e.when ?? e.year}</span>}
-      </div>
-      {(e.org || e.result) && <div class="sub">{[e.org, e.result].filter(Boolean).join(' · ')}</div>}
-      {e.summary && <p>{e.summary}</p>}
-      {e.links && e.links.length > 0 && (
-        <div class="links">
-          {e.links.map((l) => <a href={l.url}>{l.label}</a>)}
+  {items.map((e) => {
+    const badge = e.tag ?? (e.status === 'ongoing' ? 'ongoing' : undefined);
+    const subtitle = [e.org, e.result].filter(Boolean).join(' · ');
+    return (
+      <li>
+        <div class="when">{e.when ?? e.year ?? ''}</div>
+        <div>
+          <div class="title">
+            {e.title ?? e.name}
+            {badge && <span class="tag">{badge}</span>}
+          </div>
+          {subtitle && <div class="sub">{subtitle}</div>}
+          {e.summary && <p>{e.summary}</p>}
+          {e.links && e.links.length > 0 && (
+            <div class="links">
+              {e.links.map((l) => <a href={l.url}>{l.label}</a>)}
+            </div>
+          )}
         </div>
-      )}
-    </li>
-  ))}
+      </li>
+    );
+  })}
 </ul>

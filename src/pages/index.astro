@@ -1,35 +1,89 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { load } from '../lib/data';
+import Entries from '../components/Entries.astro';
+import { load, topics } from '../lib/data';
 
 const news = load('news');
+const featuredWork = load('research').filter((item) => item.featured);
+const researchNotes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const fmt = (d: Date) => d.toISOString().slice(0, 7);
 ---
 <Base>
   <h1>Zihao (Leo) Liang</h1>
-  <p>
-    I am a Master of Biostatistics student at Duke University and a research assistant in the
-    Xie Lab (PI: Jichun Xie). My work is on statistical methods for
-    single-cell and spatial genomics, mainly how to test cell–cell communication and how to check that such tests are
-    calibrated. I also work on machine learning for biomedical data, from single-cell foundation models to clinical ECGs.
-  </p>
-  <p>
-    Before Duke, I studied statistics (minor in computer science) at BNU–HKBU United International College.
-    I am applying to PhD programs in statistics and biostatistics.
-  </p>
-  <p class="links">
+  <p class="subtitle">M.S. Biostatistics, Duke University · Xie Lab · Applying for Fall 2027 PhD</p>
+
+  <div class="bio">
+    <p>
+      I am a Master of Biostatistics student at Duke University and a research trainee in the Xie Lab
+      (PI: Prof. Jichun Xie). My primary work focuses on adaptive scientific agents and statistical
+      evaluation for single-cell foundation models—how to adapt pretrained models reliably under scarce
+      perturbation data, rare cell populations, and out-of-distribution shifts across organs and spatial
+      panels.
+    </p>
+    <p>
+      I also work on statistical calibration in genomics, multi-agent reinforcement learning, and
+      clinical data validation. Previously, I completed a Clinical Data Science &amp; Statistics co-op at
+      Boehringer Ingelheim (Aug–Dec 2026) and earned a B.Sc. (Honours) in Statistics with a minor in
+      Computer Science from BNU–HKBU United International College.
+    </p>
+  </div>
+
+  <p class="inline-links">
     <a href="mailto:lzhaz0429@gmail.com">Email</a>
     <a href="https://github.com/LeoLiang-zihao">GitHub</a>
     <a href="https://www.kaggle.com/kaigaokaigao">Kaggle</a>
+    <a href="/files/Zihao_Liang_CV.pdf">CV (PDF)</a>
   </p>
 
-  {news.length > 0 && (
-    <>
-      <h2>News</h2>
-      <ul class="news">
-        {news.map((n) => (
-          <li><span class="date">{n.date}</span><span>{n.text}</span></li>
+  {featuredWork.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2>Selected Work</h2>
+        <a class="section-more" href="/research/">All research &amp; projects &rarr;</a>
+      </div>
+      <Entries items={featuredWork} />
+    </section>
+  )}
+
+  {researchNotes.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2>Research Notes</h2>
+        <a class="section-more" href="/notes/">All notes &rarr;</a>
+      </div>
+      <ul class="entries">
+        {researchNotes.map((n) => (
+          <li>
+            <div class="when">{fmt(n.data.date)}</div>
+            <div>
+              <div class="title">
+                <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+                <span class="tag">{topics[n.data.topic]}</span>
+              </div>
+              <p>{n.data.summary}</p>
+            </div>
+          </li>
         ))}
       </ul>
-    </>
+    </section>
+  )}
+
+  {news.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2>News</h2>
+      </div>
+      <ul class="news">
+        {news.map((n) => (
+          <li>
+            <span class="date">{n.date}</span>
+            <span>{n.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   )}
 </Base>

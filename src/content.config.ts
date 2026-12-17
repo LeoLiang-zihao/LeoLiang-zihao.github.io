@@ -8,7 +8,7 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
-    topic: z.enum(['foundation-models', 'spatial', 'economics']),
+    topic: z.enum(['foundation-models', 'spatial']),
     draft: z.boolean().optional(),
   }),
 });
